@@ -152,7 +152,7 @@ def generate_markdown_content(
     if repository:
         content += f"- Repository: {repository}\n"
     content += "\n"
-    if not skip_summary:
+    if not _is_truthy(skip_summary):
         content += summary_table
     content += table
     content += (
