@@ -23,4 +23,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the Docker image
-        run: docker build . --file Dockerfile --platform linux/amd64
+        run: docker build . --file Dockerfile --platform linux/amd64 --tag contributors:ci
+      # A change to the image's apt packages must leave git runnable and the app importable.
+      - name: Run git in the image
+        run: docker run --rm --platform linux/amd64 contributors:ci git --version
+      # No network, so uv cannot fetch a dependency the build left out and hide the failure.
+      - name: Import the app in the image
+        run: docker run --rm --network none --platform linux/amd64 contributors:ci python -c "import contributors"
